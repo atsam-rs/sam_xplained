@@ -33,8 +33,7 @@ optional = true
 features = ["jlink-quirks"]
 
 [dependencies.atsam4-hal]
-git = "https://github.com/atsam-rs/atsam4-hal.git"
-rev = "cf6f6afec243195f991c310597ad3a030805887f"
+version = "0.4.0"
 default-features = false
 features = ["atsam4sd32c"]
 

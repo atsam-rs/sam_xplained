@@ -1,7 +1,7 @@
 # SAM4S Xplained Pro Board Crate
 Embedded Rust Board Support Crate for the Microchip/Atmel SAM4S_XPlained_Pro development board.
 
-The board crate pins the merged HAL revision that introduced these drivers.
+The board crate uses [atsam4-hal 0.4.0](https://crates.io/crates/atsam4-hal/0.4.0) from crates.io.
 Use the example sources with the ATSAM4SD32C and the board's target USB connector.
 
 | Example | Board connections and expected result |

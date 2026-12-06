@@ -14,8 +14,7 @@ python3 tests/qualify.py --usb --sd
 ```
 
 Use `--hal-path /path/to/atsam4-hal` to qualify a candidate HAL checkout with
-the same firmware and procedures. Otherwise Cargo uses the pinned merged HAL
-revision. Building the examples alone checks the API and linker configuration.
+the same firmware and procedures. Otherwise Cargo resolves the board crate's HAL dependency from crates.io. Building the examples alone checks the API and linker configuration.
 
 ```sh
 cargo build --release --examples --features usb
