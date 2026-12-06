@@ -11,7 +11,6 @@ use sam4s_xplained_pro::{
         gpio::*,
         pac::{CorePeripherals, Peripherals},
         serial::Serial1,
-        time::rate::*,
         watchdog::*,
         OutputPin,
     },
@@ -20,11 +19,11 @@ use sam4s_xplained_pro::{
 
 #[entry]
 fn main() -> ! {
-    hprintln!("Serial example started").ok();
+    hprintln!("Serial example started");
 
     let core = CorePeripherals::take().unwrap();
     let peripherals = Peripherals::take().unwrap();
-    let clocks = ClockController::new(
+    let mut clocks = ClockController::new(
         peripherals.PMC,
         &peripherals.SUPC,
         &peripherals.EFC0,
@@ -41,8 +40,7 @@ fn main() -> ! {
         3 => hprintln!("Reset cause: Software"),
         4 => hprintln!("Reset cause: NRST pin detected low"),
         _ => hprintln!("Reset cause: RESERVED RESET VALUE!!"),
-    }
-    .ok();
+    };
 
     let gpio_ports = Ports::new(
         (
@@ -58,7 +56,7 @@ fn main() -> ! {
             clocks.peripheral_clocks.pio_c.into_enabled_clock(),
         ),
     );
-    let mut pins = Pins::new(gpio_ports);
+    let mut pins = Pins::new(gpio_ports, &peripherals.MATRIX);
     let mut delay = Delay::new(core.SYST);
 
     // Disable the watchdog timer.
@@ -69,7 +67,7 @@ fn main() -> ! {
         clocks.peripheral_clocks.uart_1.into_enabled_clock(),
         pins.uart1_rx,
         pins.uart1_tx,
-        BitsPerSecond(115200_u32),
+        115_200,
         None,
     );
 

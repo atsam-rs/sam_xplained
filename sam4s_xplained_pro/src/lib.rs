@@ -72,3 +72,19 @@ define_pin_map! {
 
     pin a23 = a25<PfC, into_peripheral_function_c>,
 }
+
+#[cfg(feature = "usb")]
+pub use usb::UsbPins;
+
+#[cfg(feature = "usb")]
+mod usb {
+    use super::*;
+
+    define_pin_map! {
+        /// Onboard LED and target USB pins.
+        struct UsbPins,
+        pin led0 = c23<Output<OpenDrain>, into_open_drain_output>,
+        pin usb_dm = b10<SysFn, into_system_function>,
+        pin usb_dp = b11<SysFn, into_system_function>,
+    }
+}
