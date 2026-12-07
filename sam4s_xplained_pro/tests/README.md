@@ -98,6 +98,29 @@ with the debugger. Find the address with
 GPIO inputs are sampled, and the example reads the EEPROM and SD card
 without writing persistent data.
 
+### OLED1 Xplained Pro on EXT1
+
+Attach OLED1 directly to EXT1 in place of other extensions and loopback
+wiring. Build `cargo build --release --features ram --example oled1_ext1`
+and load the ELF using the [board instructions](../README.md#build-and-run).
+The SSD1306 displays `OLED1 on EXT1`. Press each button in turn. The
+matching LED should light while held, and the corresponding number
+should appear on the display. The example enables internal pull-ups for
+the active-low buttons. [OLED1 pinout](https://onlinedocs.microchip.com/oxy/GUID-26DC66D4-2EF7-4C54-8D2D-2A29BED57CAB-en-US-2/GUID-4AEF0FF0-9E97-4FCB-8565-668D17B30006.html)
+[SAM4S EXT1 pinout](https://onlinedocs.microchip.com/oxy/GUID-93FB6B89-BAAC-4787-B2DF-8B196201F396-en-US-1.1.1/GUID-937F6029-DB13-4F04-80B9-14B8B5EE30E2.html)
+
+| Function | EXT1 pin and SAM4S signal |
+| --- | --- |
+| Display D/C and reset | Pin 5 PA24 and pin 10 PA6 |
+| Display chip select, MOSI, and SCK | Pin 15 PA11, pin 16 PA13, and pin 18 PA14 |
+| Buttons 1, 2, and 3 | Pin 9 PA1, pin 3 PA17, and pin 4 PA18 |
+| LEDs 1, 2, and 3 | Pin 7 PA23, pin 8 PA19, and pin 6 PA25 |
+
+`OLED1_STAGE` reaches 3 after initialization and the first screen update.
+`OLED1_BUTTONS_SEEN` latches one bit per sampled button and should read
+`0x7` after all three have been pressed. The OLED has no SPI readback, so
+verify the display and LEDs visually.
+
 ### SD write check
 
 Select a scratch sector before the first partition of an MBR-formatted lab

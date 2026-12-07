@@ -52,6 +52,7 @@ use_semihosting = []
 [dev-dependencies]
 embedded-hal-bus = "0.3"
 embedded-sdmmc = { version = "0.9", default-features = false }
+ssd1306 = { version = "0.10", default-features = false }
 embedded-hal = "1"
 embedded-hal-nb = "1"
 fugit = "0.3.9"
@@ -119,4 +120,8 @@ required-features = ["rt"]
 
 [[example]]
 name = "qualify_io1"
+required-features = ["rt"]
+
+[[example]]
+name = "oled1_ext1"
 required-features = ["rt"]
