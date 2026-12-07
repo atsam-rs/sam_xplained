@@ -176,7 +176,7 @@ def main():
         hal = args.hal_path.resolve()
         if not (hal / "Cargo.toml").is_file():
             parser.error("--hal-path must point to an atsam4-hal checkout")
-        source = 'patch."https://github.com/atsam-rs/atsam4-hal.git".atsam4-hal.path'
+        source = "patch.crates-io.atsam4-hal.path"
         cargo.extend(["--config", f"{source}={json.dumps(str(hal))}"])
 
     feature_flags = "ram,usb" if args.usb else "ram"

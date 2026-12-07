@@ -17,11 +17,11 @@ use sam4e_xplained_pro::{
 
 #[entry]
 fn main() -> ! {
-    hprintln!("External Memory example started").ok();
+    hprintln!("External Memory example started");
 
     let _core = CorePeripherals::take().unwrap();
     let peripherals = Peripherals::take().unwrap();
-    let clocks = ClockController::new(
+    let mut clocks = ClockController::new(
         peripherals.PMC,
         &peripherals.SUPC,
         &peripherals.EFC,
@@ -37,8 +37,7 @@ fn main() -> ! {
         3 => hprintln!("Reset cause: Software"),
         4 => hprintln!("Reset cause: NRST pin detected low"),
         _ => hprintln!("Reset cause: RESERVED RESET VALUE!!"),
-    }
-    .ok();
+    };
 
     let gpio_ports = Ports::new(
         (
@@ -62,7 +61,7 @@ fn main() -> ! {
             clocks.peripheral_clocks.pio_e.into_enabled_clock(),
         ),
     );
-    let pin_map = Pins::new(gpio_ports);
+    let pin_map = Pins::new(gpio_ports, &peripherals.MATRIX);
 
     let smc = Smc::new(
         clocks.peripheral_clocks.smc.into_enabled_clock(),
@@ -143,7 +142,7 @@ fn main() -> ! {
     test_memory_region(external_memory_base_address_cs1, EXTERNAL_MEMORY_SIZE);
     test_memory_region(external_memory_base_address_cs3, EXTERNAL_MEMORY_SIZE);
 
-    hprintln!("Testing complete without error.").ok();
+    hprintln!("Testing complete without error.");
 
     loop {}
 }
@@ -154,8 +153,7 @@ fn test_memory_region(region_start_address: *mut u8, region_size_in_bytes: usize
     hprintln!(
         "Testing memory region located at {:?}...",
         region_start_address
-    )
-    .ok();
+    );
 
     // Write loop
     let mut write_value: u8 = TEST_STARTING_VALUE;

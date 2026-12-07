@@ -230,7 +230,7 @@ fn main() -> ! {
                     report(13, u32::from(marker));
                 }
             }
-            Err(embedded_sdmmc::sdcard::Error::Transport) => report(8, 3),
+            Err(embedded_sdmmc::SdCardError::Transport) => report(8, 3),
             Err(_) => report(8, 4),
         }
     }

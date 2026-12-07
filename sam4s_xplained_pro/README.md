@@ -1,8 +1,8 @@
 # SAM4S Xplained Pro Board Crate
 Embedded Rust Board Support Crate for the Microchip/Atmel SAM4S_XPlained_Pro development board.
 
-The board crate pins [an atsam4-hal revision](https://github.com/atsam-rs/atsam4-hal/commit/8cda1c10b4cbf2e0a55d5d772f1c3f51287f76ca) that supports GPIO chip select on NPCS0 with SPI mode-fault detection disabled.
-Use the example sources with the ATSAM4SD32C and the board's target USB connector.
+The board crate uses [atsam4-hal 0.5](https://crates.io/crates/atsam4-hal/0.5.0), which supports using NPCS0 as a GPIO chip select with SPI mode-fault detection disabled.
+The examples target the ATSAM4SD32C. Connect TARGET USB for the USB CDC example.
 
 | Example | Board connections and expected result |
 | --- | --- |
@@ -12,7 +12,7 @@ Use the example sources with the ATSAM4SD32C and the board's target USB connecto
 | `peripherals` | Read `PERIPHERAL_STAGE` in the debugger. Stages 1–10 cover USART loopback, all four SPI master selections in variable mode with local loopback, RTC ticking, PWM, timer-triggered DAC DMA, SSC loopback, CRC, backup registers, cache, and supply. PWMH0 is on EXT1 pin 7. DAC0 is on SPARE pin 10. Stage 10 means every check passed. |
 | `twi_register` | Connect an I²C target with pull-ups to EXT1/EXT2 pins 11 (SDA) and 12 (SCL). Set the address and register in the example. `TWI_STAGE` is 1 on success, with the byte in `TWI_DATA`, or 2 on error. |
 | `spi_slave` | Attach a mode-0 master to EXT1 pins 15 (NPCS0), 16 (MOSI), 17 (MISO), and 18 (SCK). The slave replies with `0xa5` to the first byte and echoes the previous byte on subsequent transfers. Allow time between bytes for firmware to queue each reply. |
-| `oled1_ext1` | Attach OLED1 Xplained Pro to EXT1. The display shows the pressed buttons and each of the three buttons lights its matching LED. See [the OLED1 fixture instructions](tests/README.md#oled1-xplained-pro-on-ext1). |
+| `qualify_oled1` | Attach OLED1 Xplained Pro to EXT1. The display shows the pressed buttons and each of the three buttons lights its matching LED. See [the OLED1 fixture instructions](tests/README.md#oled1-xplained-pro-on-ext1). |
 | `qualify_io1` | Attach the I/O1 Xplained Pro to EXT1. Check temperature and EEPROM reads, ADC light level, the PWM filter, USART1 loopback, and the optional SPI microSD card. See [the IO1 fixture instructions](tests/README.md#io1-xplained-pro-on-ext1). |
 | `sd_card` | Insert an SD 2.0 card in the board's SD slot. The example reads block 0 into `SD_BLOCK` without writing to the card. `SD_STAGE` is 2 on success, 3 if initialization fails, and 4 if the read fails. |
 
@@ -38,7 +38,7 @@ See the [hardware qualification guide](tests/README.md) for repeatable tests and
 
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or
   http://www.apache.org/licenses/LICENSE-2.0)
-- MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
+- MIT license ([LICENSE_MIT](LICENSE_MIT) or http://opensource.org/licenses/MIT)
 
 at your option.
 

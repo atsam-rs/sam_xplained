@@ -3,18 +3,18 @@
 
 use core::panic::PanicInfo;
 
-use atsam4l_hal::{
-    clock::{Clocks, CRYSTAL_HZ},
-    gpio::Gpio,
-    pac,
-    serial::Usart1,
-};
 use cortex_m::peripheral::syst::SystClkSource;
 use cortex_m_rt::entry;
 use embedded_hal::digital::{OutputPin, PinState};
 use embedded_hal_nb::{
     nb,
     serial::{Read, Write},
+};
+use sam4l8_xplained_pro::hal::{
+    clock::{Clocks, CRYSTAL_HZ},
+    gpio::Gpio,
+    pac,
+    serial::Usart1,
 };
 
 #[entry]

@@ -19,11 +19,11 @@ use sam4e_xplained_pro::{
 
 #[entry]
 fn main() -> ! {
-    hprintln!("Blinky example started").ok();
+    hprintln!("Blinky example started");
 
     let core = CorePeripherals::take().unwrap();
     let peripherals = Peripherals::take().unwrap();
-    let clocks = ClockController::new(
+    let mut clocks = ClockController::new(
         peripherals.PMC,
         &peripherals.SUPC,
         &peripherals.EFC,
@@ -39,14 +39,13 @@ fn main() -> ! {
         3 => hprintln!("Reset cause: Software"),
         4 => hprintln!("Reset cause: NRST pin detected low"),
         _ => hprintln!("Reset cause: RESERVED RESET VALUE!!"),
-    }
-    .ok();
+    };
 
-    hprintln!("CPU Clock: {}", get_master_clock_frequency().0).ok();
+    hprintln!("CPU Clock: {}", get_master_clock_frequency().raw());
 
     let chipid = ChipId::new(peripherals.CHIPID);
-    hprintln!("ChipID: {:?}", chipid).ok();
-    
+    hprintln!("ChipID: {:?}", chipid);
+
     let gpio_ports = Ports::new(
         (
             peripherals.PIOA,
@@ -69,7 +68,7 @@ fn main() -> ! {
             clocks.peripheral_clocks.pio_e.into_enabled_clock(),
         ),
     );
-    let mut pins = Pins::new(gpio_ports);
+    let mut pins = Pins::new(gpio_ports, &peripherals.MATRIX);
     let mut delay = Delay::new(core.SYST);
 
     // Disable the watchdog timer.

@@ -3,8 +3,8 @@
 This bring-up example targets the ATSAM4LC8C. **Untested on hardware.**
 It starts the board’s 12 MHz crystal, blinks the active-low LED0 on PC07,
 and echoes bytes over USART1 through the EDBG virtual COM port on PC26
-(RX) and PC27 (TX). The HAL is pinned to the merged revision from
-[atsam4-hal PR #89](https://github.com/atsam-rs/atsam4-hal/pull/89).
+(RX) and PC27 (TX). The board crate uses
+the `atsam4lc8c` feature of [atsam4-hal 0.5](https://crates.io/crates/atsam4-hal/0.5.0).
 
 From this directory, build the example.
 

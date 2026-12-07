@@ -14,7 +14,7 @@ python3 tests/qualify.py --usb --sd
 ```
 
 Use `--hal-path /path/to/atsam4-hal` to qualify a candidate HAL checkout with
-the same firmware and procedures. Otherwise Cargo uses the HAL revision pinned in the board crate. Building the examples alone checks the API and linker configuration.
+the same firmware and procedures. Otherwise Cargo resolves the board crate’s HAL dependency from crates.io. Building the examples alone checks the API and linker configuration.
 
 ```sh
 cargo build --release --examples --features usb
@@ -101,7 +101,7 @@ without writing persistent data.
 ### OLED1 Xplained Pro on EXT1
 
 Attach OLED1 directly to EXT1 in place of other extensions and loopback
-wiring. Build `cargo build --release --features ram --example oled1_ext1`
+wiring. Build `cargo build --release --features ram --example qualify_oled1`
 and load the ELF using the [board instructions](../README.md#build-and-run).
 The SSD1306 displays `OLED1 on EXT1`. Press each button in turn. The
 matching LED should light while held, and the corresponding number
