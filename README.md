@@ -7,6 +7,9 @@ Currently the following boards are supported:
 * SAM4N_XPlained_Pro
 * SAM4S_XPlained_Pro
 
+The [SAM4L8 Xplained Pro bring-up example](sam4l8_xplained_pro/README.md)
+is experimental and untested on hardware.
+
 ## Running the examples using OpenOCD
 1) Ensure your development board is connected.
 2) Change to the directory that corresponds to your development board.

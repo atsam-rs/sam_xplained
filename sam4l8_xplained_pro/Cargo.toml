@@ -1,0 +1,15 @@
+[package]
+name = "sam4l8_xplained_pro"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental bring-up example for the SAM4L8 Xplained Pro"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/atsam-rs/sam_xplained"
+publish = false
+
+[dev-dependencies]
+atsam4l-hal = { git = "https://github.com/atsam-rs/atsam4-hal.git", rev = "554f8092e6db23e4125f358dd18a2e18cd62e7c0", features = ["rt"] }
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.3"
+embedded-hal = "1.0"
+embedded-hal-nb = "1.0"
