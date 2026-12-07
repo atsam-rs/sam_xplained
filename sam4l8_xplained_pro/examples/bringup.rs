@@ -3,7 +3,7 @@
 
 use core::panic::PanicInfo;
 
-use atsam4l_hal::{
+use atsam4_hal::{
     clock::{Clocks, CRYSTAL_HZ},
     gpio::Gpio,
     pac,

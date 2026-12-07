@@ -8,7 +8,7 @@ repository = "https://github.com/atsam-rs/sam_xplained"
 publish = false
 
 [dev-dependencies]
-atsam4l-hal = { git = "https://github.com/atsam-rs/atsam4-hal.git", rev = "192836c6bc7d3b81fdb71036210f31066f8b8e31", features = ["rt"] }
+atsam4-hal = { git = "https://github.com/atsam-rs/atsam4-hal.git", rev = "2ade780fb552ea5cce3363389fc430ba6c37a84b", default-features = false, features = ["atsam4lc8c"] }
 cortex-m = "0.7.7"
 cortex-m-rt = "0.7.3"
 embedded-hal = "1.0"
