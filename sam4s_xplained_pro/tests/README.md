@@ -14,7 +14,7 @@ python3 tests/qualify.py --usb --sd
 ```
 
 Use `--hal-path /path/to/atsam4-hal` to qualify a candidate HAL checkout with
-the same firmware and procedures. Otherwise Cargo resolves the board crate's HAL dependency from crates.io. Building the examples alone checks the API and linker configuration.
+the same firmware and procedures. Otherwise Cargo uses the HAL revision pinned in the board crate. Building the examples alone checks the API and linker configuration.
 
 ```sh
 cargo build --release --examples --features usb
@@ -62,6 +62,41 @@ python3 tests/qualify.py --usb --sd --spi-loopback --analog-loopback \
 Use an I²C analyzer to inspect the START, repeated START, and ACK bits when
 qualifying bus timing or an I²C protocol change. A Beagle 12 connected between
 the board's target USB port and host can capture USB enumeration and data.
+
+### IO1 Xplained Pro on EXT1
+
+Plug IO1 into EXT1 and remove existing loopback wiring or extension boards
+that use the same pins. Leave the UART loopback jumper installed on IO1
+and insert a microSD card in IO1 if checking SPI. The IO1 card slot uses
+SPI independently of the motherboard’s native SD slot. The IO1 schematic
+has address straps but uses bus-side pull-ups for TWI. If pull-ups are
+needed, connect one 4.7 kΩ resistor from EXT2 pin 11 to EXT2 pin 20 and
+another from EXT2 pin 12 to EXT2 pin 20. EXT2 shares the 3.3 V TWI0 bus
+with EXT1. [IO1 user guide and schematic](https://www.microchip.com/en-us/development-tool/atio1-xpro)
+[Motherboard EXT1 and EXT2 pinout](https://onlinedocs.microchip.com/oxy/GUID-93FB6B89-BAAC-4787-B2DF-8B196201F396-en-US-1.1.1/GUID-937F6029-DB13-4F04-80B9-14B8B5EE30E2.html)
+
+Build `cargo build --release --features ram --example qualify_io1` and
+load the ELF into SRAM using the [board instructions](../README.md#build-and-run).
+Allow up to five seconds, then inspect the 14 words at `IO1_RESULTS`
+with the debugger. Find the address with
+`arm-none-eabi-nm target/thumbv7em-none-eabi/release/examples/qualify_io1`.
+
+| Word | Result |
+| --- | --- |
+| 0, 1 | Temperature read status and signed milli-°C. Status 1 means read, 0 means the transfer failed, and 2 means SDA or SCL was low before starting |
+| 2 | EEPROM page-read mask. All four pages should give `0x0f` with the default A2 strap |
+| 3 | Temperature ALERT pin level |
+| 4 | Mean light-sensor ADC count |
+| 5, 6 | Filter output ADC counts at 20% and 80% PWM. The complementary low output feeds the filter, so word 5 should be higher than word 6. The active-low LED shares the PWM channel |
+| 7 | USART1 loopback result. 1 means the test pattern was echoed through the jumper |
+| 8, 9 | microSD status and reported block count. Status 0 means absent, 1 means detected but block 0 could not be read, 2 means read, 3 means an SPI transport error, and 4 means card initialization or capacity failed |
+| 10 | Spare GPIO input levels in bits 0 and 1 |
+| 11 | Completion marker `0x600d1001` |
+| 12 | Idle SDA and SCL in bits 0 and 1. Both should be high |
+| 13 | Optional boot-sector signature from block 0. A conventional MBR ends in `0xaa55` |
+
+GPIO inputs are sampled, and the example reads the EEPROM and SD card
+without writing persistent data.
 
 ### SD write check
 

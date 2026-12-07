@@ -34,6 +34,8 @@ features = ["jlink-quirks"]
 
 [dependencies.atsam4-hal]
 version = "0.4.0"
+git = "https://github.com/atsam-rs/atsam4-hal.git"
+rev = "8cda1c10b4cbf2e0a55d5d772f1c3f51287f76ca"
 default-features = false
 features = ["atsam4sd32c"]
 
@@ -48,6 +50,8 @@ panic_semihosting = ["panic-semihosting"]
 use_semihosting = []
 
 [dev-dependencies]
+embedded-hal-bus = "0.3"
+embedded-sdmmc = { version = "0.9", default-features = false }
 embedded-hal = "1"
 embedded-hal-nb = "1"
 fugit = "0.3.9"
@@ -111,4 +115,8 @@ required-features = ["rt"]
 
 [[example]]
 name = "qualify_reset"
+required-features = ["rt"]
+
+[[example]]
+name = "qualify_io1"
 required-features = ["rt"]
